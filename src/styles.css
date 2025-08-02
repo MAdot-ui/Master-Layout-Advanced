@@ -1,0 +1,156 @@
+:root {
+  font-family: "Jost", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #141414;
+  margin: 0;
+  color: white;
+}
+
+header {
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+/* 🔘 Buttons */
+button {
+  background-color: #141414;
+  color: white;
+  font-size: 1rem;
+  border: none;
+  padding: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+button:hover {
+  background-color: white;
+  color: black;
+}
+
+main {
+  margin: 2rem;
+}
+
+.section-title {
+  margin: 1rem 0;
+  font-weight: 500;
+}
+
+#top-text::before {
+  content: "5";
+  font-weight: 600;
+}
+
+/* 🔝 Top Section */
+.top {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.top-item {
+  flex: 1 1 225px;
+}
+
+.top-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+.first,
+.second {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.item {
+  flex: 1 1 250px;
+}
+
+.item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.item img:hover {
+  transform: scale(1.15);
+}
+
+@media (max-width: 1280px) {
+  #top-text::before {
+    content: "3";
+    font-weight: 600;
+  }
+
+  .top-item:nth-last-child(n + 4) {
+    display: none;
+  }
+
+  .platform-title {
+    display: none;
+  }
+
+  .first,
+  .second {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: auto;
+  }
+  .item {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@media (max-width: 780px) {
+  .top {
+    flex-direction: column-reverse;
+  }
+
+  .top-item {
+    width: 100%;
+  }
+
+  .item {
+    width: 100%;
+  }
+
+  .top-item:not(:last-child) {
+    margin-bottom: 1rem;
+  }
+  .first,
+  .second {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr); /* 3 equal columns */
+    grid-template-rows: repeat(
+      auto,
+      auto
+    ); /* 2 rows, height based on content */
+    gap: 1rem;
+  }
+}
